@@ -150,7 +150,66 @@
     return 'Rs ' + (Math.round(l * 100) / 100).toString() + ' lakh';
   }
 
-  var api = { PROGS: PROGS, BANDS: BANDS, feeRow: feeRow, feeFor: feeFor, emiFrom: emiFrom, offers: offers, fitOf: fitOf, rank: rank, emiStart: emiStart, inr: inr, lakh: lakh };
+  // Build plain-language evidence for a learner-facing option. Keep facts in
+  // the university record and keep assumptions explicit.
+  function verdictValue(rec, key) {
+    var verdict = rec && rec.verdict;
+    if (!Array.isArray(verdict)) return '';
+    var found = verdict.filter(function (v) { return v && v.k === key; })[0];
+    return found && found.v ? String(found.v) : '';
+  }
+
+  function updatedLabel(rec, now) {
+    if (!rec || !rec.updated) return 'check date not recorded';
+    var checked = new Date(rec.updated + 'T00:00:00');
+    var date = now ? new Date(now) : new Date();
+    if (!isFinite(checked.getTime())) return 'check date not confirmed';
+    var age = Math.round((date.getTime() - checked.getTime()) / 864e5);
+    if (age < 0) return 'checked ' + rec.updated;
+    if (age <= 90) return 'checked ' + rec.updated;
+    return 'last checked ' + rec.updated + ' - confirm before paying';
+  }
+
+  function decision(rec, fee, opt) {
+    opt = opt || {};
+    var max = opt.max || null;
+    var fit = fee ? fitOf(fee.total, max, opt.stretch || 0.1) : 'unknown';
+    var budget = !max ? 'Budget limit not set'
+      : fit === 'fits' ? 'Inside the learner budget'
+      : fit === 'stretch' ? 'Close to the learner budget'
+      : 'Above the learner budget';
+
+    var reasons = [];
+    if (fee) {
+      reasons.push(inr(fee.total) + ' total fee');
+      if (fee.sem) reasons.push(inr(fee.sem) + ' per semester');
+      if (fee.emi) reasons.push(inr(fee.emi.amount) + ' EMI' + (fee.emi.months ? ' for ' + fee.emi.months + ' months' : ''));
+    }
+    if (rec && rec.naac) reasons.push('NAAC ' + rec.naac);
+    if (rec && /^\d+$/.test(String(rec.nirf || '').trim())) reasons.push('NIRF #' + rec.nirf);
+    if (opt.priority === 'specialisations') {
+      var specialisations = rec && rec.sheet && rec.sheet.specialisation;
+      if (specialisations) reasons.push(specialisations);
+    }
+    if (opt.priority === 'brand') {
+      var pitch = verdictValue(rec, 'Best pitch for');
+      if (pitch) reasons.push(pitch);
+    }
+    if (opt.priority === 'fees') reasons.push(budget);
+
+    var watch = verdictValue(rec, 'Watch out') || verdictValue(rec, 'Weakest point');
+    var pitch = verdictValue(rec, 'Best pitch for');
+    return {
+      fit: fit,
+      budget: budget,
+      reasons: reasons.slice(0, 4),
+      best: pitch,
+      watch: watch,
+      freshness: updatedLabel(rec, opt.now)
+    };
+  }
+
+  var api = { PROGS: PROGS, BANDS: BANDS, feeRow: feeRow, feeFor: feeFor, emiFrom: emiFrom, offers: offers, fitOf: fitOf, rank: rank, emiStart: emiStart, inr: inr, lakh: lakh, decision: decision };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.CVRank = api;
 })(this);

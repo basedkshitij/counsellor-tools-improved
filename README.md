@@ -33,6 +33,12 @@ Small browser tools for making personalised learner documents. No server and no 
 
 Replace `data/universities.json` with a new export in the same format. Fees in the current file are historical and should be checked before they go to a learner.
 
+## Testing and validation
+
+Run `npm test` for the cadences, ranking and learner parsing rules, and fee-page amount reader.
+
+Run `npm run validate:data` to confirm that the repository's maintained JSON files are valid JSON.
+
 ## Privacy
 
 GitHub Pages sites are public: anyone with the link can open every file here. Keep internal figures and anything about learners out of this repository. Saved items stay in each person's own browser.

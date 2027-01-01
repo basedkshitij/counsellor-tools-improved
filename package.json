@@ -1,0 +1,8 @@
+{
+  "name": "counsellor-tools",
+  "private": true,
+  "scripts": {
+    "test": "node cadences/cadences.test.js && node shared/rank.test.js && node shared/reply.test.js && node fee-watch/check.test.mjs",
+    "validate:data": "python3 -m json.tool hub/data/universities.json >/dev/null && python3 -m json.tool data/universities.json >/dev/null && python3 -m json.tool data/programmes.json >/dev/null && python3 -m json.tool data/scholarships.json >/dev/null && python3 -m json.tool fee-watch/watch.json >/dev/null && python3 -m json.tool fee-watch/baseline.json >/dev/null && python3 -m json.tool fee-watch/status.json >/dev/null"
+  }
+}

@@ -23,4 +23,14 @@ t('no rules: priority universities, fits first', () => {
 });
 t('inr formatting', () => { assert.strictEqual(R.inr(225000), 'Rs 2,25,000'); assert.strictEqual(R.inr(8906), 'Rs 8,906'); assert.strictEqual(R.inr(12345678), 'Rs 1,23,45,678'); });
 t('EMI start is the 5th of next month', () => { const d = R.emiStart('2026-12-28T10:00:00'); assert.strictEqual(d.getDate(), 5); assert.strictEqual(d.getMonth(), 0); assert.strictEqual(d.getFullYear(), 2027); });
+t('decision separates budget evidence, watch-outs and freshness', () => {
+  const amity = U.find(u => u.id === 'amity-university');
+  const f = R.feeFor(amity, 'MBA');
+  const d = R.decision(amity, f, { max: 200000, now: '2027-01-02', priority: 'brand' });
+  assert.strictEqual(d.fit, 'stretch');
+  assert.strictEqual(d.budget, 'Close to the learner budget');
+  assert.ok(d.reasons.some(x => /NAAC/.test(x)));
+  assert.ok(d.watch);
+  assert.strictEqual(d.freshness, 'checked 2026-12-28');
+});
 console.log('rank.js: ' + n + ' tests passed');
