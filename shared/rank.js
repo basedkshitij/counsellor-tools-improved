@@ -160,14 +160,14 @@
   }
 
   function updatedLabel(rec, now) {
-    if (!rec || !rec.updated) return 'check date not recorded';
+    if (!rec || !rec.updated) return 'research date not recorded';
     var checked = new Date(rec.updated + 'T00:00:00');
     var date = now ? new Date(now) : new Date();
-    if (!isFinite(checked.getTime())) return 'check date not confirmed';
+    if (!isFinite(checked.getTime())) return 'research date not confirmed';
     var age = Math.round((date.getTime() - checked.getTime()) / 864e5);
-    if (age < 0) return 'checked ' + rec.updated;
-    if (age <= 90) return 'checked ' + rec.updated;
-    return 'last checked ' + rec.updated + ' - confirm before paying';
+    if (age < 0) return 'research updated ' + rec.updated;
+    if (age <= 90) return 'research updated ' + rec.updated;
+    return 'research last updated ' + rec.updated + ' - confirm current details';
   }
 
   function decision(rec, fee, opt) {
@@ -187,21 +187,42 @@
     }
     if (rec && rec.naac) reasons.push('NAAC ' + rec.naac);
     if (rec && /^\d+$/.test(String(rec.nirf || '').trim())) reasons.push('NIRF #' + rec.nirf);
-    if (opt.priority === 'specialisations') {
-      var specialisations = rec && rec.sheet && rec.sheet.specialisation;
-      if (specialisations) reasons.push(specialisations);
-    }
+    var priorityFit = '';
+    if (opt.priority === 'fees') priorityFit = budget;
     if (opt.priority === 'brand') {
+      priorityFit = [rec && rec.naac ? 'NAAC ' + rec.naac : '', rec && /^\d+$/.test(String(rec.nirf || '').trim()) ? 'NIRF #' + rec.nirf : '']
+        .filter(Boolean).join(' · ') || 'Recognition and ranking details not confirmed';
       var pitch = verdictValue(rec, 'Best pitch for');
       if (pitch) reasons.push(pitch);
     }
-    if (opt.priority === 'fees') reasons.push(budget);
+    if (opt.priority === 'specialisations') {
+      var specialisations = rec && rec.sheet && rec.sheet.specialisation;
+      var label = fee && fee.label || '';
+      var spec = String(opt.spec || '').trim();
+      if (!spec) priorityFit = 'No specialisation entered';
+      else if (label.toLowerCase().indexOf(spec.toLowerCase()) >= 0 || String(specialisations || '').toLowerCase().indexOf(spec.toLowerCase()) >= 0) {
+        priorityFit = 'Possible match: ' + spec + ' appears in the programme information';
+      } else {
+        priorityFit = 'Not confirmed: check whether ' + spec + ' is offered in this programme';
+      }
+      if (specialisations) reasons.push(specialisations);
+    }
+    if (opt.priority === 'flexibility') {
+      var learning = [opt.study, opt.exams].filter(Boolean).join(' ');
+      priorityFit = learning ? 'Study and exam details available to review' : 'Study and exam format not confirmed';
+    }
+    if (opt.priority === 'support') {
+      var weakness = verdictValue(rec, 'Weakest point');
+      priorityFit = weakness ? 'Review support concern below' : 'Learner support evidence not confirmed';
+    }
+    if (priorityFit) reasons.push(priorityFit);
 
     var watch = verdictValue(rec, 'Watch out') || verdictValue(rec, 'Weakest point');
     var pitch = verdictValue(rec, 'Best pitch for');
     return {
       fit: fit,
       budget: budget,
+      priorityFit: priorityFit || 'No priority selected',
       reasons: reasons.slice(0, 4),
       best: pitch,
       watch: watch,

@@ -31,6 +31,13 @@ t('decision separates budget evidence, watch-outs and freshness', () => {
   assert.strictEqual(d.budget, 'Close to the learner budget');
   assert.ok(d.reasons.some(x => /NAAC/.test(x)));
   assert.ok(d.watch);
-  assert.strictEqual(d.freshness, 'checked 2026-12-28');
+  assert.strictEqual(d.freshness, 'research updated 2026-12-28');
+});
+t('decision reports unverified specialisation, flexibility and support rather than guessing', () => {
+  const amity = U.find(u => u.id === 'amity-university');
+  const f = R.feeFor(amity, 'MBA');
+  assert.match(R.decision(amity, f, { priority: 'specialisations', spec: 'Human Resources' }).priorityFit, /^Not confirmed:/);
+  assert.strictEqual(R.decision(amity, f, { priority: 'flexibility' }).priorityFit, 'Study and exam format not confirmed');
+  assert.strictEqual(R.decision({}, f, { priority: 'support' }).priorityFit, 'Learner support evidence not confirmed');
 });
 console.log('rank.js: ' + n + ' tests passed');

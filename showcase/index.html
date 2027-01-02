@@ -124,12 +124,12 @@ body.presenting .slide{min-height:100vh}
     <label>Programme<select id="f-prog"></select></label>
     <label>Budget<select id="f-band"></select></label>
     <label>Specialisation (optional)<input id="f-spec" autocomplete="off" placeholder="e.g. HR"></label>
-    <label>Learner priority<select id="f-priority"><option value="fees">Fees and EMI</option><option value="brand">Brand and approvals</option><option value="specialisations">Specialisations</option><option value="flexibility">Flexibility and learning</option><option value="support">Learner support</option></select></label>
+    <label>What matters most<select id="f-priority"><option value="fees">Fees and EMI</option><option value="brand">Brand and approvals</option><option value="specialisations">Specialisations</option><option value="flexibility">Flexibility and learning</option><option value="support">Learner support</option></select></label>
     <label>Show<select id="f-max"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
     <button class="btn primary" id="go" type="button">Present full screen</button>
   </div>
-  <div><p class="hint" id="pickhint">Universities for this budget. Untick or move any before you present.</p><div class="picks" id="picks"></div></div>
-  <p class="hint">Nothing you type here is saved or sent anywhere: the name stays in this tab only. Fees come from the University hub; check the current fee before the learner pays. Keys while presenting: arrow keys or space to move, Esc to stop.</p>
+  <div><p class="hint" id="pickhint">Options follow the counsellor's configured shortlist, not an automatic best-to-worst score. Review the priority check and trade-offs, then untick or reorder options before presenting.</p><div class="picks" id="picks"></div></div>
+  <p class="hint">Nothing you type here is sent to a server. The first name and specialisation stay in this browser tab. Use made-up details when presenting publicly. Fees come from the University hub; check the current fee before the learner pays. Keys while presenting: arrow keys or space to move, Esc to stop.</p>
 </section>
 
 <main class="deck" id="deck"></main>
@@ -210,9 +210,10 @@ function uniSlide(x, i, b){
   var r = x.rec, c = C[r.id] || {}, prog = $('f-prog').value;
   var pts = (prog === 'MBA' ? (c.mba||[]) : []).concat(c.all||[]);
   if (!pts.length) pts = (r.strengths||[]).slice(0,3);
-  var decision = R.decision(r, x.fee, {max:b&&b.max, stretch:rules&&rules.stretch, priority:$('f-priority').value});
+  var decision = R.decision(r, x.fee, {max:b&&b.max, stretch:rules&&rules.stretch, priority:$('f-priority').value, spec:$('f-spec').value, study:c.study, exams:c.exams});
   var watch = decision.watch ? '<p class="mini" style="margin-top:8px"><b>Watch:</b> '+esc(decision.watch)+'</p>' : '';
-  var freshness = '<p class="mini" style="margin-top:8px"><b>University data:</b> '+esc(decision.freshness)+'.</p>';
+  var priorityFit = '<p class="mini" style="margin-top:8px"><b>Priority check:</b> '+esc(decision.priorityFit)+'.</p>';
+  var freshness = '<p class="mini" style="margin-top:8px"><b>Research:</b> '+esc(decision.freshness)+'.</p>';
   var chips = [];
   if (r.naac) chips.push('NAAC '+r.naac);
   if (/^\d+$/.test(String(r.nirf||'').trim())) chips.push('NIRF #'+String(r.nirf).trim());
@@ -222,7 +223,7 @@ function uniSlide(x, i, b){
     (c.tagline?'<p class="tagline rise">'+esc(c.tagline)+'</p>':'')+
     '<div class="chips rise">'+chips.map(function(t){return '<span class="chip"><i></i>'+esc(t)+'</span>'}).join('')+'</div>'+
     '<div class="two"><div class="card rise"><h3>Why it stands out</h3><ul class="points">'+pts.slice(0,4).map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul></div>'+
-    '<div class="card rise"><h3>Why this could fit</h3><ul class="points">'+decision.reasons.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul>'+watch+freshness+'</div>'+
+    '<div class="card rise"><h3>Why this could fit</h3><ul class="points">'+decision.reasons.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul>'+priorityFit+watch+freshness+'</div>'+
     (c.study||c.exams?'<div class="card rise"><h3>How you study</h3>'+(c.study?'<p style="margin:0 0 8px">'+esc(c.study)+'</p>':'')+(c.exams?'<p class="mini">'+esc(c.exams)+'</p>':'')+'</div>':'')+
     '</div></div><div>'+feeCard(x,b)+'</div></div></section>';
 }
@@ -242,22 +243,28 @@ function draw(){
   list.forEach(function(x,i){ h += uniSlide(x,i,b); });
   if (list.length > 1) {
     var rows = [
-      ['Total fee', function(x){return '<b>'+esc(R.inr(x.fee.total))+'</b>'}],
+      ['One-time payment total', function(x){return '<b>'+esc(R.inr(x.fee.total))+'</b>'}],
+      ['Listed programme fee', function(x){return x.fee.list?esc(R.inr(x.fee.list)):'Not listed'}],
       ['Per semester', function(x){return x.fee.sem?esc(R.inr(x.fee.sem)):'&ndash;'}],
       ['EMI*', function(x){return x.fee.emi?esc(R.inr(x.fee.emi.amount))+' a month':'On request'}],
       ['Budget', function(x){return b&&b.max?'<span class="fit '+x.fit+'">'+({fits:'Inside',stretch:'Just above',over:'Premium'}[x.fit])+'</span>':'&ndash;'}],
+      ['Priority fit', function(x){return esc(R.decision(x.rec,x.fee,{max:b&&b.max,stretch:rules&&rules.stretch,priority:$('f-priority').value,spec:$('f-spec').value,study:(C[x.rec.id]||{}).study,exams:(C[x.rec.id]||{}).exams}).priorityFit)}],
+      ['Trade-off to discuss', function(x){return esc(R.decision(x.rec,x.fee,{priority:$('f-priority').value}).watch||'Confirm eligibility, refund terms and any extra charges')}],
       ['Approvals', function(x){return esc(['NAAC '+(x.rec.naac||'-'), /^\d+$/.test(String(x.rec.nirf||'').trim())?'NIRF #'+String(x.rec.nirf).trim():''].filter(Boolean).join(' \u00b7 '))}],
       ['Study', function(x){return esc((C[x.rec.id]||{}).study||'')}],
-      ['Exams', function(x){return esc((C[x.rec.id]||{}).exams||'')}]
+      ['Exams', function(x){return esc((C[x.rec.id]||{}).exams||'')}],
+      ['University source', function(x){return x.rec.url?'<a href="'+esc(x.rec.url)+'" target="_blank" rel="noopener">Official site</a>':'Not linked'}],
+      ['Research freshness', function(x){return esc(R.decision(x.rec,x.fee,{now:new Date()}).freshness)}]
     ];
     h += '<section class="slide" data-k="cmp"><p class="kicker rise">Side by side</p><h2 class="big rise">The <em>full picture</em></h2><div class="cmpwrap rise"><table class="cmp"><thead><tr><th></th>'+list.map(function(x){return '<th scope="col">'+esc(shortName(x.rec))+'</th>'}).join('')+'</tr></thead><tbody>'+
       rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th>'+list.map(function(x){return '<td>'+r[1](x)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div></section>';
   }
-  h += '<section class="slide" data-k="next"><p class="kicker rise">What happens next</p><h2 class="big rise">Three <em>easy steps</em></h2><div class="steps">'+
-    '<div class="card rise"><b>1</b><h3>Pick your university</h3><p style="margin:0">Take a day to think it over. Ask me anything about fees, classes or exams.</p></div>'+
-    '<div class="card rise"><b>2</b><h3>Keep documents ready</h3><p style="margin:0">Mark sheets, graduation degree or provisional, Aadhaar or another ID, and a photo.</p></div>'+
-    '<div class="card rise"><b>3</b><h3>Apply and pay</h3><p style="margin:0">Pay once, per semester or by EMI. I\u2019ll walk you through the form.</p></div>'+
-    '</div><p class="foot rise">Fees are from each university\u2019s official site, last checked '+esc(lastChecked())+'. They can change, so we confirm the current fee before you pay. *EMI start dates and monthly amounts are set by the university or its lending partner and are confirmed at admission.</p></section>';
+  h += '<section class="slide" data-k="next"><p class="kicker rise">Before you decide</p><h2 class="big rise">A shortlist, then <em>verify</em></h2><div class="steps">'+
+    '<div class="card rise"><b>1</b><h3>Confirm programme fit</h3><p style="margin:0">Check eligibility and that the named programme and specialisation are open for this intake.</p></div>'+
+    '<div class="card rise"><b>2</b><h3>Confirm the full cost</h3><p style="margin:0">Ask for a written fee breakup: tuition, registration, exam charges, scholarship conditions and EMI terms.</p></div>'+
+    '<div class="card rise"><b>3</b><h3>Check the trade-offs</h3><p style="margin:0">Read refund terms and check class schedule, exam format, required device and learner support.</p></div>'+
+    '<div class="card rise"><b>4</b><h3>Choose the next action</h3><p style="margin:0">Compare the written answers with your priorities, then decide whether to apply.</p></div>'+
+    '</div><p class="foot rise">The amount shown is the programme fee recorded in the University hub; registration, exam, taxes, add-ons or scholarships may change what you pay. Confirm the full amount and terms with the university before paying. Each university profile shows its own research update date. *EMI terms and start dates must be confirmed by the university or lending partner.</p></section>';
   $('deck').innerHTML = h;
   $('nav').innerHTML = '<button class="btn" type="button" id="prev" aria-label="Previous slide">&#8592;</button>'+Array.prototype.map.call(document.querySelectorAll('.slide'),function(s,i){return '<button class="dot'+(i?'':' on')+'" type="button" data-go="'+i+'" aria-label="Slide '+(i+1)+'"></button>'}).join('')+'<button class="btn" type="button" id="next" aria-label="Next slide">&#8594;</button>';
   watch();
@@ -294,7 +301,7 @@ document.addEventListener('keydown', function(e){
 function stop(){ document.body.classList.remove('presenting'); if (document.fullscreenElement) document.exitFullscreen().catch(function(){}); }
 $('go').addEventListener('click', function(){ document.body.classList.add('presenting'); var el=document.documentElement; if (el.requestFullscreen) el.requestFullscreen().catch(function(){}); setTimeout(function(){goTo(0)},60); });
 document.addEventListener('fullscreenchange', function(){ if(!document.fullscreenElement) document.body.classList.remove('presenting'); });
-['f-prog','f-band','f-max'].forEach(function(id){ $(id).addEventListener('change', compute); });
+['f-prog','f-band','f-max','f-priority'].forEach(function(id){ $(id).addEventListener('change', compute); });
 ['f-name','f-spec'].forEach(function(id){ $(id).addEventListener('input', draw); });
 
 fetch('../hub/data/universities.json').then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){ U=d; compute(); })
