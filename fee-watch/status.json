@@ -1,10 +1,10 @@
 {
- "checked_at": "2027-01-01T11:39:59.029Z",
+ "checked_at": "2027-01-02T10:41:36.875Z",
  "universities": [
   {
    "id": "amity-university",
    "name": "Amity University",
-   "checked_at": "2027-01-01T11:39:59.029Z",
+   "checked_at": "2027-01-02T10:41:36.875Z",
    "pages": [
     {
      "label": "Online MBA",
@@ -353,7 +353,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online BBA",
@@ -698,7 +698,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     }
    ],
    "hub_not_seen": [],
@@ -1012,7 +1012,7 @@
   {
    "id": "lovely-professional-university",
    "name": "Lovely Professional University",
-   "checked_at": "2027-01-01T11:39:59.029Z",
+   "checked_at": "2027-01-02T10:41:36.875Z",
    "pages": [
     {
      "label": "Online MBA",
@@ -1031,7 +1031,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online MCA",
@@ -1050,7 +1050,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online MCA AR/VR Game Development",
@@ -1069,7 +1069,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online BBA",
@@ -1088,7 +1088,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online BCA",
@@ -1107,7 +1107,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     }
    ],
    "hub_not_seen": [
@@ -1325,7 +1325,7 @@
   {
    "id": "chandigarh-university",
    "name": "Chandigarh University",
-   "checked_at": "2027-01-01T11:39:59.029Z",
+   "checked_at": "2027-01-02T10:41:36.875Z",
    "pages": [
     {
      "label": "Online MBA",
@@ -1354,7 +1354,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online BBA",
@@ -1403,7 +1403,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online BCA",
@@ -1432,7 +1432,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online MCA",
@@ -1455,7 +1455,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     }
    ],
    "hub_not_seen": [
@@ -1839,7 +1839,7 @@
   {
    "id": "uttaranchal-university",
    "name": "Uttaranchal University",
-   "checked_at": "2027-01-01T11:39:59.029Z",
+   "checked_at": "2027-01-02T10:41:36.875Z",
    "pages": [
     {
      "label": "Online MBA",
@@ -1870,7 +1870,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online MCA",
@@ -1901,7 +1901,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online BBA",
@@ -1932,7 +1932,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online BCA",
@@ -1963,7 +1963,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online BA",
@@ -1994,7 +1994,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     }
    ],
    "hub_not_seen": [],
@@ -2055,7 +2055,7 @@
   {
    "id": "alliance-university",
    "name": "Alliance University",
-   "checked_at": "2027-01-01T11:39:59.029Z",
+   "checked_at": "2027-01-02T10:41:36.875Z",
    "pages": [
     {
      "label": "Online MBA",
@@ -2082,7 +2082,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online BBA",
@@ -2109,7 +2109,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online BCom (Hons)",
@@ -2138,7 +2138,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     }
    ],
    "hub_not_seen": [
@@ -2193,7 +2193,7 @@
   {
    "id": "dy-patil-university-pune",
    "name": "DY Patil University (Pune)",
-   "checked_at": "2027-01-01T11:39:59.029Z",
+   "checked_at": "2027-01-02T10:41:36.875Z",
    "pages": [
     {
      "label": "Fee structure",
@@ -2234,7 +2234,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online MBA",
@@ -2255,7 +2255,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "MBA for Working Professionals",
@@ -2274,7 +2274,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online MCA",
@@ -2295,7 +2295,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online BBA",
@@ -2324,7 +2324,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online BCA",
@@ -2347,7 +2347,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online BCom",
@@ -2364,7 +2364,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     }
    ],
    "hub_not_seen": [
@@ -2602,7 +2602,7 @@
   {
    "id": "manipal-university-jaipur",
    "name": "Manipal University Jaipur",
-   "checked_at": "2027-01-01T11:39:59.029Z",
+   "checked_at": "2027-01-02T10:41:36.875Z",
    "pages": [
     {
      "label": "Online MBA (MUJ)",
@@ -2633,7 +2633,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online MCA (MUJ)",
@@ -2664,7 +2664,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online BCA (MUJ)",
@@ -2693,7 +2693,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online BCom (MUJ)",
@@ -2722,7 +2722,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     }
    ],
    "hub_not_seen": [
@@ -2910,7 +2910,7 @@
   {
    "id": "shoolini-university",
    "name": "Shoolini University",
-   "checked_at": "2027-01-01T11:39:59.029Z",
+   "checked_at": "2027-01-02T10:41:36.875Z",
    "pages": [
     {
      "label": "Online MBA",
@@ -2943,7 +2943,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "MBA Premium",
@@ -2962,7 +2962,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online BBA",
@@ -2991,7 +2991,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online BCA",
@@ -3020,7 +3020,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online BCom (Hons)",
@@ -3037,7 +3037,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online MCA",
@@ -3066,7 +3066,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online MSc Data Science",
@@ -3083,7 +3083,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     }
    ],
    "hub_not_seen": [
@@ -3282,7 +3282,7 @@
   {
    "id": "sikkim-manipal-university",
    "name": "Sikkim Manipal University",
-   "checked_at": "2027-01-01T11:39:59.029Z",
+   "checked_at": "2027-01-02T10:41:36.875Z",
    "pages": [
     {
      "label": "Online MBA",
@@ -3299,7 +3299,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "MBA fee table",
@@ -3350,7 +3350,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online BBA",
@@ -3373,7 +3373,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online MCA",
@@ -3390,7 +3390,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     },
     {
      "label": "Online BCom",
@@ -3407,7 +3407,7 @@
      },
      "state": "same",
      "baseline_confirmed_at": "2026-12-28T17:05:24.862Z",
-     "last_read_at": "2027-01-01T11:39:59.029Z"
+     "last_read_at": "2027-01-02T10:41:36.875Z"
     }
    ],
    "hub_not_seen": [
