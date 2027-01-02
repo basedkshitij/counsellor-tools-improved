@@ -97,6 +97,11 @@ h1 em,h2.big em{font-style:italic;background:linear-gradient(90deg,var(--mint),#
 .step{counter-increment:s}
 .step b{display:block;font:italic 700 28px "Playfair Display",serif;color:var(--mint)}
 .foot{font-size:13px;color:var(--mut);margin-top:26px;max-width:820px}
+.verify-list{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:24px}
+.verify-item{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--glass);cursor:pointer}
+.verify-item input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--mint)}
+.verify-item span{font-size:14px}
+.verify-status{font-size:13px;color:var(--mint);margin:12px 0 0}
 
 /* presenting */
 .nav{position:fixed;z-index:6;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:999px;background:rgba(8,14,40,.7);border:1px solid var(--line);backdrop-filter:blur(12px)}
@@ -192,9 +197,10 @@ function feeCard(x, b){
   var fitTxt = {fits:'Inside your budget', stretch:'Just above your budget', over:'Premium option'}[x.fit];
   if (!b || !b.max) fitTxt = emi ? 'EMI available' : 'Ask about EMI';
   var pctBar = b && b.max ? Math.min(100, Math.round(f.total / b.max * 100)) : 0;
+  var totalLabel = f.list > f.total ? 'one-time payment total' : 'programme total';
   var h = '<div class="card fee rise"><h3>Fee for '+esc($('f-prog').value)+'</h3>'+
     '<div><span class="fit '+(b&&b.max?x.fit:'fits')+'">'+esc(fitTxt)+'</span></div>'+
-    '<div class="feebig" data-count="'+f.total+'">'+esc(R.inr(f.total))+'<small>total</small></div>';
+    '<div class="feebig" data-count="'+f.total+'">'+esc(R.inr(f.total))+'<small>'+totalLabel+'</small></div>';
   if (f.list && f.list > f.total) h += '<div class="strike">List fee '+esc(R.inr(f.list))+'</div>';
   if (b && b.max) h += '<div><div class="bar"><i data-w="'+pctBar+'"></i></div><p class="mini" style="margin-top:6px">'+pctBar+'% of a '+esc(R.lakh(b.max))+' budget</p></div>';
   h += '<div class="grid2">';
@@ -259,16 +265,26 @@ function draw(){
     h += '<section class="slide" data-k="cmp"><p class="kicker rise">Side by side</p><h2 class="big rise">The <em>full picture</em></h2><div class="cmpwrap rise"><table class="cmp"><thead><tr><th></th>'+list.map(function(x){return '<th scope="col">'+esc(shortName(x.rec))+'</th>'}).join('')+'</tr></thead><tbody>'+
       rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th>'+list.map(function(x){return '<td>'+r[1](x)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div></section>';
   }
-  h += '<section class="slide" data-k="next"><p class="kicker rise">Before you decide</p><h2 class="big rise">A shortlist, then <em>verify</em></h2><div class="steps">'+
-    '<div class="card rise"><b>1</b><h3>Confirm programme fit</h3><p style="margin:0">Check eligibility and that the named programme and specialisation are open for this intake.</p></div>'+
-    '<div class="card rise"><b>2</b><h3>Confirm the full cost</h3><p style="margin:0">Ask for a written fee breakup: tuition, registration, exam charges, scholarship conditions and EMI terms.</p></div>'+
-    '<div class="card rise"><b>3</b><h3>Check the trade-offs</h3><p style="margin:0">Read refund terms and check class schedule, exam format, required device and learner support.</p></div>'+
-    '<div class="card rise"><b>4</b><h3>Choose the next action</h3><p style="margin:0">Compare the written answers with your priorities, then decide whether to apply.</p></div>'+
-    '</div><p class="foot rise">The amount shown is the programme fee recorded in the University hub; registration, exam, taxes, add-ons or scholarships may change what you pay. Confirm the full amount and terms with the university before paying. Each university profile shows its own research update date. *EMI terms and start dates must be confirmed by the university or lending partner.</p></section>';
+  h += '<section class="slide" data-k="next"><p class="kicker rise">Before you decide</p><h2 class="big rise">A shortlist, then <em>verify</em></h2>'+
+    '<p class="lede rise">Use this checklist with the learner. Tick items only after confirming them with the university.</p><div class="verify-list">'+
+    '<label class="verify-item rise"><input type="checkbox"><span>Confirm eligibility and that the chosen programme and specialisation are open for this intake.</span></label>'+
+    '<label class="verify-item rise"><input type="checkbox"><span>Get the full fee breakup in writing: tuition, registration, exams, add-ons and scholarship conditions.</span></label>'+
+    '<label class="verify-item rise"><input type="checkbox"><span>Confirm EMI amount, duration, interest or no-cost terms, and payment due dates.</span></label>'+
+    '<label class="verify-item rise"><input type="checkbox"><span>Read refund and cancellation terms before paying.</span></label>'+
+    '<label class="verify-item rise"><input type="checkbox"><span>Check class schedule, exam format, required device and available learner support.</span></label>'+
+    '</div><p class="verify-status" id="verify-status" role="status">0 of 5 items verified. Checklist state is not saved.</p>'+
+    '<p class="foot rise">The amount shown is the programme fee recorded in the University hub; registration, exam, taxes, add-ons or scholarships may change what you pay. Confirm the full amount and terms with the university before paying. Each university profile shows its own research update date. *EMI terms and start dates must be confirmed by the university or lending partner.</p></section>';
   $('deck').innerHTML = h;
   $('nav').innerHTML = '<button class="btn" type="button" id="prev" aria-label="Previous slide">&#8592;</button>'+Array.prototype.map.call(document.querySelectorAll('.slide'),function(s,i){return '<button class="dot'+(i?'':' on')+'" type="button" data-go="'+i+'" aria-label="Slide '+(i+1)+'"></button>'}).join('')+'<button class="btn" type="button" id="next" aria-label="Next slide">&#8594;</button>';
   watch();
 }
+function updateVerifyStatus(){
+  var checks = [].slice.call(document.querySelectorAll('.verify-list input[type=checkbox]'));
+  var done = checks.filter(function(c){return c.checked}).length;
+  var status = $('verify-status');
+  if (status) status.textContent = done + ' of ' + checks.length + ' items verified. Checklist state is not saved.';
+}
+$('deck').addEventListener('change', updateVerifyStatus);
 function lastChecked(){ var d=U.map(function(u){return u.updated}).filter(Boolean).sort().pop(); return d?new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):'recently'; }
 
 var io;
