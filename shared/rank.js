@@ -179,7 +179,7 @@
       : fit === 'stretch' ? 'Close to the learner budget'
       : 'Above the learner budget';
 
-    var reasons = [];
+    var reasons = [], priorityReasons = [];
     if (fee) {
       reasons.push(inr(fee.total) + ' total fee');
       if (fee.sem) reasons.push(inr(fee.sem) + ' per semester');
@@ -193,7 +193,7 @@
       priorityFit = [rec && rec.naac ? 'NAAC ' + rec.naac : '', rec && /^\d+$/.test(String(rec.nirf || '').trim()) ? 'NIRF #' + rec.nirf : '']
         .filter(Boolean).join(' · ') || 'Recognition and ranking details not confirmed';
       var pitch = verdictValue(rec, 'Best pitch for');
-      if (pitch) reasons.push(pitch);
+      if (pitch) priorityReasons.push(pitch);
     }
     if (opt.priority === 'specialisations') {
       var specialisations = rec && rec.sheet && rec.sheet.specialisation;
@@ -205,7 +205,7 @@
       } else {
         priorityFit = 'Not confirmed: check whether ' + spec + ' is offered in this programme';
       }
-      if (specialisations) reasons.push(specialisations);
+      if (specialisations) priorityReasons.push(specialisations);
     }
     if (opt.priority === 'flexibility') {
       var learning = [opt.study, opt.exams].filter(Boolean).join(' ');
@@ -215,7 +215,10 @@
       var weakness = verdictValue(rec, 'Weakest point');
       priorityFit = weakness ? 'Review support concern below' : 'Learner support evidence not confirmed';
     }
-    if (priorityFit) reasons.push(priorityFit);
+    if (priorityFit) {
+      if (opt.priority === 'brand') priorityReasons.push(priorityFit);
+      else priorityReasons.unshift(priorityFit);
+    }
 
     var watch = verdictValue(rec, 'Watch out') || verdictValue(rec, 'Weakest point');
     var pitch = verdictValue(rec, 'Best pitch for');
@@ -223,7 +226,7 @@
       fit: fit,
       budget: budget,
       priorityFit: priorityFit || 'No priority selected',
-      reasons: reasons.slice(0, 4),
+      reasons: priorityReasons.concat(reasons).filter(function (reason, index, list) { return list.indexOf(reason) === index; }).slice(0, 4),
       best: pitch,
       watch: watch,
       freshness: updatedLabel(rec, opt.now)
